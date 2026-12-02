@@ -36,7 +36,7 @@ In production builds, the JS and CSS minimizers spawn one worker per available C
 On hosts reporting more CPUs than are actually usable (for example cloud build containers) this can exhaust memory
 and kill the build (exit code 137).
 Set the `IBEXA_ENCORE_MINIMIZER_PARALLEL` environment variable to limit the number of workers
-for the Ibexa configs, or to `0` to minimize in the main process:
+for all configs built with this package (including custom ones), or to `0` to minimize in the main process:
 ```
 IBEXA_ENCORE_MINIMIZER_PARALLEL=1 php bin/console ibexa:encore:compile
 ```

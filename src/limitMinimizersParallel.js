@@ -1,5 +1,4 @@
 const ENV_VARIABLE = 'IBEXA_ENCORE_MINIMIZER_PARALLEL';
-// Matched by class name, as Encore may use its own nested copy of these plugins.
 const LIMITED_MINIMIZERS = ['TerserPlugin', 'CssMinimizerPlugin'];
 
 const getParallel = () => {
@@ -18,8 +17,6 @@ const getParallel = () => {
     return workers === 0 ? false : workers;
 };
 
-// By default minimizers spawn one worker per available CPU (minus one), which can exhaust memory
-// on hosts reporting more CPUs than are actually usable (e.g. cloud build containers).
 module.exports = (webpackConfig) => {
     const parallel = getParallel();
 
