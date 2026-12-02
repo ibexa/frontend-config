@@ -1,4 +1,5 @@
 const path = require('path');
+const limitMinimizersParallel = require('./src/limitMinimizersParallel');
 
 module.exports = (Encore, configPaths) => configPaths.reduce((configs, configPath) => {
     Encore.reset();
@@ -12,6 +13,8 @@ module.exports = (Encore, configPaths) => configPaths.reduce((configs, configPat
     if (!Array.isArray(loadedConfig)) {
         loadedConfig = [loadedConfig];
     }
+
+    loadedConfig.forEach(limitMinimizersParallel);
 
     return [ ...configs, ...loadedConfig ];
 }, []);
